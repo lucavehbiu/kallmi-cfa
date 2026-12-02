@@ -49,46 +49,64 @@ export default function Shop() {
   return (
     <div className="min-h-screen bg-[var(--color-surface-primary)]">
 
-      {/* Hero — LCP image, kept static */}
-      <section className="relative min-h-[88vh] overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://storage.googleapis.com/kallmi/images/hand-harvested.webp"
-            alt={t('heroImageAlt')}
-            className="object-cover object-center"
-            fill
-            priority
-            sizes="100vw"
-            quality={90}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/75" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#8B7355]/20 via-transparent to-[#8B7355]/10" />
-        </div>
+      {/* Hero — the family photo on its own olive-brown backdrop. The section
+          background is the photo's shadow tone, and the photo's inner edge is
+          masked so the two read as one surface. Photo is portrait, so it sits
+          beside the text on desktop and above it on phones. */}
+      <section className="relative overflow-hidden bg-[#3B3023] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,#6B5840_0%,#3B3023_60%,#2A2219_100%)]"
+        />
 
-        <div className="relative z-10 flex items-center justify-center min-h-[88vh] text-center text-white px-4 sm:px-6 pt-24 lg:pt-32 pb-16">
-          <div className="max-w-3xl space-y-6 sm:space-y-8">
-            <FadeIn animation="fade" delay={0.2} className="inline-block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/kallmi-oil-white.svg" alt="Kallmi Oil" width={185} height={100} style={{ width: 'auto', height: '100px' }} className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]" />
-            </FadeIn>
-            <FadeIn animation="slide-up" delay={0.4}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extralight">
-                {t('heroTitle')}
-              </h1>
-            </FadeIn>
-            <FadeIn animation="fade" delay={0.6}>
-              <Ornament light />
-            </FadeIn>
-            <FadeIn animation="slide-up" delay={0.7}>
-              <p className="text-lg sm:text-xl font-sans font-light opacity-90 max-w-xl mx-auto">
-                {t('heroSubtitle')}
-              </p>
-            </FadeIn>
-            <FadeIn animation="fade" delay={0.9}>
-              <a href="#collection" className={buttonClasses({ variant: 'primary-on-dark', size: 'md' })}>
-                {t('heroCta')}
-              </a>
-            </FadeIn>
+        <div className="relative max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-12 lg:min-h-[100svh]">
+          {/* Photo */}
+          <div className="relative order-1 lg:order-2 lg:col-span-7 h-[68svh] sm:h-[78svh] lg:h-auto">
+            <Image
+              src="/images/shop/kallmi-oil-family.webp"
+              alt={t('heroImageAlt')}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover object-[50%_62%] lg:object-[50%_46%]
+                [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_78%,transparent_100%)]
+                lg:[mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_88%,transparent_100%),linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)]
+                lg:[mask-composite:intersect]"
+            />
+          </div>
+
+          {/* Text */}
+          <div className="relative order-2 lg:order-1 lg:col-span-5 flex items-center px-6 sm:px-10 lg:pl-16 xl:pl-24 lg:pr-0 pb-20 lg:pt-28 lg:pb-16 -mt-16 lg:mt-0">
+            <div className="max-w-md mx-auto lg:mx-0 text-center lg:text-left space-y-6 sm:space-y-7">
+              <FadeIn animation="fade" delay={0.2}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/kallmi-oil-white.svg" alt="Kallmi Oil" width={148} height={80} style={{ width: 'auto', height: '80px' }} className="mx-auto lg:mx-0" />
+              </FadeIn>
+              <FadeIn animation="slide-up" delay={0.35}>
+                <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extralight leading-[1.05] text-[var(--kallmi-cream)]">
+                  {t('heroTitle')}
+                </h1>
+              </FadeIn>
+              <FadeIn animation="fade" delay={0.5}>
+                <div className="flex items-center justify-center lg:justify-start gap-3" aria-hidden="true">
+                  <span className="w-12 h-px bg-[#C4A862]/60" />
+                  <SunMark size={18} />
+                  <span className="w-12 h-px bg-[#C4A862]/60 lg:hidden" />
+                </div>
+              </FadeIn>
+              <FadeIn animation="slide-up" delay={0.6}>
+                <p className="text-lg sm:text-xl font-sans font-light leading-relaxed text-[#E9E2D4]">
+                  {t('heroSubtitle')}
+                </p>
+              </FadeIn>
+              <FadeIn animation="fade" delay={0.75}>
+                <div className="pt-2">
+                  <a href="#collection" className={buttonClasses({ variant: 'primary-on-dark', size: 'md' })}>
+                    {t('heroCta')}
+                  </a>
+                </div>
+              </FadeIn>
+            </div>
           </div>
         </div>
       </section>
