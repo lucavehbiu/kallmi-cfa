@@ -1,178 +1,56 @@
 'use client'
 
-import { useState, useMemo } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { FadeIn } from './motion/FadeIn'
-import { useCart } from '@/context/CartContext'
 import { Section } from './layout/Section'
-import { Card, CardBody } from './ui/Card'
-import { Button } from './ui/Button'
-import {
-  FunnelIcon,
-  XMarkIcon,
-  ShoppingCartIcon,
-  CheckCircleIcon
-} from '@heroicons/react/24/outline'
+import { buttonClasses } from './ui/buttonStyles'
 import { SunMark } from '@/components/ui/SunMark'
 
+// Orders go through WhatsApp / email: no online checkout and no prices.
+const WHATSAPP_NUMBER = '355682450851'
+const EMAIL = 'info@kallmibukur.al'
+const PHONE_DISPLAY = '+355 68 24 50 851'
+const PHONE_HREF = 'tel:+355682450851'
+const HARVEST = 2026
+
+type ProductKey = '250' | '750' | '3l'
+
 interface Product {
-  id: number
-  nameKey: string
-  descriptionKey: string
-  year: number
-  size: string
-  price: number
+  key: ProductKey
   image: string
-  inStock?: boolean
-  featured?: boolean
+  /** Size shown on the card and sent in the WhatsApp message. */
+  size: string
 }
 
 const products: Product[] = [
-  {
-    id: 1,
-    nameKey: "productEstateReserve",
-    descriptionKey: "productEstateReserveDesc",
-    year: 2024,
-    size: "500ml",
-    price: 8,
-    image: "https://storage.googleapis.com/kallmi/images/product.webp",
-    inStock: false,
-    featured: true
-  },
-  {
-    id: 2,
-    nameKey: "productLimitedHarvest",
-    descriptionKey: "productLimitedHarvestDesc",
-    year: 2024,
-    size: "750ml",
-    price: 12,
-    image: "https://storage.googleapis.com/kallmi/images/product.webp",
-    inStock: true
-  },
-  {
-    id: 3,
-    nameKey: "productPremiumSelection",
-    descriptionKey: "productPremiumSelectionDesc",
-    year: 2024,
-    size: "1000ml",
-    price: 16,
-    image: "https://storage.googleapis.com/kallmi/images/product.webp",
-    inStock: false
-  }
+  { key: '250', size: '250 ml', image: '/images/shop/kallmi-oil-250ml.webp' },
+  { key: '750', size: '750 ml', image: '/images/shop/kallmi-oil-750ml.webp' },
+  { key: '3l', size: '3 L', image: '/images/shop/kallmi-oil-3l-tin.webp' },
 ]
 
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat('de-DE', {
-    style: 'currency',
-    currency: 'EUR'
-  }).format(price)
+const whatsappLink = (message: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+
+function Ornament({ light = false }: { light?: boolean }) {
+  const line = light ? 'via-[#C4A862]/50' : 'via-[#8B7355]/40'
+  return (
+    <div className="flex items-center justify-center gap-3" aria-hidden="true">
+      <span className={`w-12 sm:w-16 h-px bg-gradient-to-r from-transparent ${line} to-transparent`} />
+      <SunMark size={18} />
+      <span className={`w-12 sm:w-16 h-px bg-gradient-to-r from-transparent ${line} to-transparent`} />
+    </div>
+  )
 }
 
 export default function Shop() {
   const t = useTranslations('Shop')
-  const { addToCart } = useCart()
-  const [showFilters, setShowFilters] = useState(false)
-  const [addedToCart, setAddedToCart] = useState<number | null>(null)
-  const [filters, setFilters] = useState({
-    years: [] as number[],
-    sizes: [] as string[]
-  })
-
-  const filterOptions = useMemo(() => ({
-    years: [...new Set(products.map(p => p.year))].sort((a, b) => b - a),
-    sizes: [...new Set(products.map(p => p.size))].sort()
-  }), [])
-
-  const filteredProducts = useMemo(() => {
-    return products.filter(product => {
-      const yearMatch = filters.years.length === 0 || filters.years.includes(product.year)
-      const sizeMatch = filters.sizes.length === 0 || filters.sizes.includes(product.size)
-      return yearMatch && sizeMatch
-    })
-  }, [filters])
-
-  const handleFilterChange = (type: 'years' | 'sizes', value: number | string) => {
-    setFilters(prev => {
-      const currentValues = prev[type]
-      const newValues = currentValues.includes(value as never)
-        ? currentValues.filter(v => v !== value)
-        : [...currentValues, value]
-      return { ...prev, [type]: newValues }
-    })
-  }
-
-  const handleAddToCart = (product: Product) => {
-    addToCart({
-      id: product.id,
-      name: t(product.nameKey as any),
-      price: product.price,
-      image: product.image
-    })
-    setAddedToCart(product.id)
-    setTimeout(() => setAddedToCart(null), 2000)
-  }
-
-  // Filter panel content shared between desktop sidebar and mobile drawer.
-  const filterGroups = (
-    <>
-      <div className="mb-8">
-        <h4 className="label-eyebrow mb-4 text-[var(--color-text-tertiary)]">
-          {t('filterHarvestYear')}
-        </h4>
-        <div className="space-y-3">
-          {filterOptions.years.map(year => (
-            <label key={year} className="flex items-center gap-3 cursor-pointer group min-h-[36px]">
-              <input
-                type="checkbox"
-                checked={filters.years.includes(year)}
-                onChange={() => handleFilterChange('years', year)}
-                className="w-4 h-4 rounded"
-                style={{ accentColor: 'var(--color-brand-olive)' }}
-              />
-              <span
-                className="text-body transition-colors duration-200 group-hover:text-[var(--color-brand-olive)]"
-                style={{ color: 'var(--color-text-primary)' }}
-              >
-                {year}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <h4 className="label-eyebrow mb-4 text-[var(--color-text-tertiary)]">
-          {t('filterBottleSize')}
-        </h4>
-        <div className="space-y-3">
-          {filterOptions.sizes.map(size => (
-            <label key={size} className="flex items-center gap-3 cursor-pointer group min-h-[36px]">
-              <input
-                type="checkbox"
-                checked={filters.sizes.includes(size)}
-                onChange={() => handleFilterChange('sizes', size)}
-                className="w-4 h-4 rounded"
-                style={{ accentColor: 'var(--color-brand-olive)' }}
-              />
-              <span
-                className="text-body transition-colors duration-200 group-hover:text-[var(--color-brand-olive)]"
-                style={{ color: 'var(--color-text-primary)' }}
-              >
-                {size}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-    </>
-  )
 
   return (
     <div className="min-h-screen bg-[var(--color-surface-primary)]">
 
-      {/* Hero Section — LCP image, kept static (no parallax cost) */}
-      <section className="relative min-h-screen overflow-hidden">
+      {/* Hero — LCP image, kept static */}
+      <section className="relative min-h-[88vh] overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src="https://storage.googleapis.com/kallmi/images/hand-harvested.webp"
@@ -183,251 +61,167 @@ export default function Shop() {
             sizes="100vw"
             quality={90}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/75" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#8B7355]/20 via-transparent to-[#8B7355]/10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-10 flex items-center justify-center min-h-screen text-center text-white px-4 sm:px-6 pt-24 lg:pt-32 pb-16">
-          <div className="max-w-5xl space-y-6 sm:space-y-8">
+        <div className="relative z-10 flex items-center justify-center min-h-[88vh] text-center text-white px-4 sm:px-6 pt-24 lg:pt-32 pb-16">
+          <div className="max-w-3xl space-y-6 sm:space-y-8">
             <FadeIn animation="fade" delay={0.2} className="inline-block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/kallmi-oil-white.svg" alt="Kallmi Oil" width={185} height={100} style={{ width: 'auto', height: '100px' }} className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]" />
             </FadeIn>
             <FadeIn animation="slide-up" delay={0.4}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extralight tracking-[0]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extralight">
                 {t('heroTitle')}
               </h1>
             </FadeIn>
-            <FadeIn animation="fade" delay={0.6} className="flex items-center justify-center space-x-3">
-              <div className="w-12 sm:w-16 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-              <SunMark />
-              <div className="w-12 sm:w-16 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+            <FadeIn animation="fade" delay={0.6}>
+              <Ornament light />
             </FadeIn>
             <FadeIn animation="slide-up" delay={0.7}>
-              <p className="text-lg sm:text-xl font-sans font-light italic opacity-90 max-w-2xl mx-auto">
+              <p className="text-lg sm:text-xl font-sans font-light opacity-90 max-w-xl mx-auto">
                 {t('heroSubtitle')}
               </p>
+            </FadeIn>
+            <FadeIn animation="fade" delay={0.9}>
+              <a href="#collection" className={buttonClasses({ variant: 'primary-on-dark', size: 'md' })}>
+                {t('heroCta')}
+              </a>
             </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* Filter Toggle — Mobile floating action */}
-      <button
-        onClick={() => setShowFilters(!showFilters)}
-        aria-label={t('filterRefine')}
-        className="lg:hidden fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full shadow-lg transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
-        style={{ backgroundColor: 'var(--color-brand-olive)', color: 'white' }}
-      >
-        {showFilters ? (
-          <XMarkIcon className="w-6 h-6" />
-        ) : (
-          <FunnelIcon className="w-6 h-6" />
-        )}
-      </button>
-
-      {/* Main Content */}
-      <Section background="default" spacing="lg">
-        {/* Collection Stats */}
-        <FadeIn animation="fade" className="mb-14 sm:mb-20">
-          <div className="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto">
-            {[
-              { number: '3', label: t('statPremiumOils') },
-              { number: '2024', label: t('statFreshHarvest') },
-              { number: '100%', label: t('statExtraVirgin') }
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div
-                  className="text-3xl sm:text-4xl font-light mb-1"
-                  style={{ color: 'var(--color-brand-olive)' }}
-                >
-                  {stat.number}
-                </div>
-                <div
-                  className="text-xs sm:text-sm font-medium"
-                  style={{ color: 'var(--color-text-secondary)' }}
-                >
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="divider-accent mx-auto mt-8" />
+      {/* Collection */}
+      <Section id="collection" background="default" spacing="lg" className="scroll-mt-20">
+        <FadeIn animation="fade" className="text-center max-w-2xl mx-auto mb-14 sm:mb-20 space-y-5">
+          <p className="label-eyebrow text-[var(--color-brand-olive)]">{t('collectionOverline')}</p>
+          <h2 className="text-heading">{t('collectionTitle')}</h2>
+          <Ornament />
+          <p className="text-body-lg">{t('collectionIntro', { year: HARVEST })}</p>
         </FadeIn>
 
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-8 lg:gap-12">
+          {products.map((product, index) => {
+            const name = t(`product${product.key}Name`)
+            return (
+              <FadeIn key={product.key} animation="slide-up" delay={index * 0.12}>
+                <article className="group flex flex-col h-full">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-[#8B7355]">
+                    <Image
+                      src={product.image}
+                      alt={t('productImageAlt', { size: product.size })}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
 
-          {/* Filter Sidebar — desktop */}
-          <aside className="hidden lg:block lg:w-64 flex-shrink-0">
-            <div className="sticky top-28">
-              <h3 className="text-heading flex items-center gap-2 mb-8 text-[var(--color-brand-olive)]">
-                <FunnelIcon className="w-5 h-5" />
-                <span>{t('filterRefine')}</span>
-              </h3>
-              {filterGroups}
-            </div>
-          </aside>
+                  <div className="flex flex-col flex-1 pt-7 text-center">
+                    <p className="label-eyebrow text-[var(--color-brand-gold-dark)]">{product.size}</p>
+                    <h3 className="mt-3 text-2xl sm:text-[1.7rem] font-light text-[var(--color-text-primary)]">
+                      {name}
+                    </h3>
+                    <p className="text-body mt-3 max-w-xs mx-auto">{t(`product${product.key}Desc`)}</p>
 
-          {/* Filter Drawer — mobile */}
-          {showFilters && (
-            <div
-              className="lg:hidden fixed inset-0 z-40 bg-black/40"
-              onClick={() => setShowFilters(false)}
-            >
-              <div
-                className="absolute right-0 top-0 h-full w-80 max-w-[90vw] bg-[var(--color-surface-primary)] p-6 overflow-y-auto shadow-xl"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="flex items-center justify-between mb-8">
-                  <h3 className="text-xl font-light flex items-center gap-2 text-[var(--color-brand-olive)]">
-                    <FunnelIcon className="w-5 h-5" />
-                    <span>{t('filterRefine')}</span>
-                  </h3>
-                  <button
-                    onClick={() => setShowFilters(false)}
-                    aria-label={t('filterRefine')}
-                    className="flex items-center justify-center w-10 h-10 rounded-lg transition-colors duration-200"
-                    style={{ color: 'var(--color-text-tertiary)' }}
-                  >
-                    <XMarkIcon className="w-6 h-6" />
-                  </button>
-                </div>
-                {filterGroups}
-              </div>
-            </div>
-          )}
+                    <p className="mt-5 text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[var(--color-text-tertiary)]">
+                      {t('harvestLabel', { year: HARVEST })}
+                      <span className="mx-2 text-[var(--color-brand-gold)]">·</span>
+                      {t('coldPressed')}
+                      <span className="mx-2 text-[var(--color-brand-gold)]">·</span>
+                      {t(`product${product.key}Pack`)}
+                    </p>
 
-          {/* Products Grid */}
-          <div className="flex-1">
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-              {filteredProducts.map((product, index) => (
-                <FadeIn
-                  key={product.id}
-                  animation="slide-up"
-                  delay={index * 0.1}
-                >
-                  <Card
-                    variant="elevated"
-                    hover
-                    padding="none"
-                    className="relative overflow-hidden group h-full flex flex-col"
-                  >
-                    {/* Featured Badge */}
-                    {product.featured && (
-                      <div
-                        className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-medium text-white"
-                        style={{ backgroundColor: 'var(--color-brand-gold)' }}
+                    <div className="mt-auto pt-7">
+                      <a
+                        href={whatsappLink(t('whatsappMessage', { size: product.size }))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={buttonClasses({ variant: 'outline', size: 'sm', className: 'w-full sm:w-auto' })}
                       >
-                        {t('featured')}
-                      </div>
-                    )}
-
-                    {/* Product Image */}
-                    <div
-                      className="relative aspect-[3/4] p-8"
-                      style={{ backgroundColor: 'var(--color-surface-secondary)' }}
-                    >
-                      <Image
-                        src={product.image}
-                        alt={t(product.nameKey as any)}
-                        fill
-                        loading="lazy"
-                        className="object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        quality={90}
-                      />
+                        {t('contactToOrder')}
+                      </a>
                     </div>
-
-                    {/* Product Info */}
-                    <CardBody className="flex flex-col flex-1 p-6 space-y-4">
-                      <div className="space-y-2">
-                        <h2
-                          className="text-xl font-light"
-                          style={{ color: 'var(--color-text-primary)' }}
-                        >
-                          {t(product.nameKey as any)}
-                        </h2>
-                        <p
-                          className="text-sm"
-                          style={{ color: 'var(--color-text-tertiary)' }}
-                        >
-                          {product.year} {t('harvest')} • {product.size}
-                        </p>
-                        <p className="text-body text-sm">
-                          {t(product.descriptionKey as any)}
-                        </p>
-                      </div>
-
-                      {/* Price and Action */}
-                      <div className="mt-auto pt-4 border-t border-border-light flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                        <span
-                          className="text-2xl font-light"
-                          style={{ color: 'var(--color-brand-olive)' }}
-                        >
-                          {formatPrice(product.price)}
-                        </span>
-
-                        {product.inStock ? (
-                          <Button
-                            onClick={() => handleAddToCart(product)}
-                            disabled={addedToCart === product.id}
-                            variant="primary"
-                            size="sm"
-                            className="w-full sm:w-auto"
-                          >
-                            {addedToCart === product.id ? (
-                              <span className="flex items-center justify-center gap-2">
-                                <CheckCircleIcon className="w-4 h-4" />
-                                <span>{t('added')}</span>
-                              </span>
-                            ) : (
-                              <span className="flex items-center justify-center gap-2">
-                                <ShoppingCartIcon className="w-4 h-4" />
-                                <span>{t('add')}</span>
-                              </span>
-                            )}
-                          </Button>
-                        ) : (
-                          <span
-                            className="text-sm text-center px-4 py-2 rounded-lg w-full sm:w-auto"
-                            style={{
-                              backgroundColor: 'var(--color-surface-tertiary)',
-                              color: 'var(--color-text-tertiary)'
-                            }}
-                          >
-                            {t('comingSoon')}
-                          </span>
-                        )}
-                      </div>
-                    </CardBody>
-                  </Card>
-                </FadeIn>
-              ))}
-            </div>
-
-            {/* Empty State */}
-            {filteredProducts.length === 0 && (
-              <FadeIn animation="fade">
-                <Card variant="subtle" className="text-center p-12 max-w-md mx-auto">
-                  <FunnelIcon
-                    className="w-12 h-12 mx-auto mb-4"
-                    style={{ color: 'var(--color-text-tertiary)' }}
-                  />
-                  <h3
-                    className="text-lg font-light mb-2"
-                    style={{ color: 'var(--color-text-primary)' }}
-                  >
-                    {t('noProductsFound')}
-                  </h3>
-                  <p className="text-body" style={{ color: 'var(--color-text-secondary)' }}>
-                    {t('tryAdjustingFilters')}
-                  </p>
-                </Card>
+                  </div>
+                </article>
               </FadeIn>
-            )}
-          </div>
+            )
+          })}
         </div>
+      </Section>
+
+      {/* The oil */}
+      <Section background="secondary" spacing="lg">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center">
+          <FadeIn animation="fade" className="lg:col-span-6">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-[#8B7355]">
+              <Image
+                src="/images/shop/kallmi-oil-poured-top.webp"
+                alt={t('oilImageAlt')}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </FadeIn>
+
+          <FadeIn animation="slide-up" delay={0.15} className="lg:col-span-6">
+            <p className="label-eyebrow text-[var(--color-brand-olive)]">{t('oilOverline')}</p>
+            <h2 className="text-heading mt-4">{t('oilTitle')}</h2>
+            <div className="divider-accent mt-6" />
+            <p className="text-body-lg mt-6">{t('oilText')}</p>
+
+            <dl className="mt-10 border-t border-[var(--color-border)]">
+              {([
+                ['specOrigin', 'specOriginValue'],
+                ['specHarvest', null],
+                ['specExtraction', 'specExtractionValue'],
+                ['specCategory', 'specCategoryValue'],
+              ] as const).map(([label, value]) => (
+                <div key={label} className="flex items-baseline justify-between gap-6 py-4 border-b border-[var(--color-border)]">
+                  <dt className="label-eyebrow text-[var(--color-text-tertiary)]">{t(label)}</dt>
+                  <dd className="text-right font-serif text-lg text-[var(--color-text-primary)]">
+                    {value ? t(value) : HARVEST}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </FadeIn>
+        </div>
+      </Section>
+
+      {/* How to order */}
+      <Section background="inverse" spacing="lg">
+        <FadeIn animation="fade" className="text-center max-w-2xl mx-auto space-y-6">
+          <Ornament light />
+          <p className="label-eyebrow text-[var(--color-brand-gold)]">{t('orderOverline')}</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[var(--color-text-on-dark)]">
+            {t('orderTitle')}
+          </h2>
+          <p className="text-lg leading-relaxed text-[var(--color-text-on-dark-muted)]">{t('orderText')}</p>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-4">
+            <a
+              href={whatsappLink(t('whatsappMessageGeneral'))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses({ variant: 'primary-on-dark', size: 'lg' })}
+            >
+              {t('orderWhatsapp')}
+            </a>
+            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(t('emailSubject'))}`} className={buttonClasses({ variant: 'ghost-on-dark', size: 'lg' })}>
+              {t('orderEmail')}
+            </a>
+          </div>
+
+          <p className="pt-2 text-sm text-[var(--color-text-on-dark-muted)]">
+            {t('orderCall')}{' '}
+            <a href={PHONE_HREF} className="text-[var(--color-brand-gold)] hover:text-[var(--color-text-on-dark)] transition-colors duration-300">
+              {PHONE_DISPLAY}
+            </a>
+          </p>
+        </FadeIn>
       </Section>
     </div>
   )
