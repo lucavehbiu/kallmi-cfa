@@ -217,7 +217,11 @@
     "orderWhatsapp": "Écrivez-nous sur WhatsApp",
     "orderEmail": "Envoyez-nous un e-mail",
     "orderCall": "Ou appelez le",
-    "emailSubject": "Commande d'huile d'olive"
+    "emailSubject": "Commande d'huile d'olive",
+    "tableOverline": "À table",
+    "tableTitle": "Fait pour être partagé",
+    "tableText": "Du pain rompu à la main, une pincée de sel, un bain d'huile vert et or. La façon la plus simple de la goûter, et toujours notre préférée.",
+    "tableImageAlt": "Pain trempé dans l'huile d'olive extra vierge Kallmi, partagé à table"
   },
   "CampingPage": {
     "heroBadge": "Libres & Sauvages",

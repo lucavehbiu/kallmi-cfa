@@ -217,7 +217,11 @@
     "orderWhatsapp": "Message us on WhatsApp",
     "orderEmail": "Email us",
     "orderCall": "Or call",
-    "emailSubject": "Olive oil order"
+    "emailSubject": "Olive oil order",
+    "tableOverline": "At the table",
+    "tableTitle": "Made to be shared",
+    "tableText": "Bread torn by hand, a pinch of salt, a pool of green-gold oil. The simplest way to taste it, and still our favourite.",
+    "tableImageAlt": "Bread dipped in Kallmi extra virgin olive oil, shared at the table"
   },
   "ContactPage": {
     "heroBadge": "Get in Touch",

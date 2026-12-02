@@ -217,7 +217,11 @@
     "orderWhatsapp": "Na shkruani në WhatsApp",
     "orderEmail": "Na dërgoni email",
     "orderCall": "Ose telefononi",
-    "emailSubject": "Porosi vaj ulliri"
+    "emailSubject": "Porosi vaj ulliri",
+    "tableOverline": "Në tryezë",
+    "tableTitle": "Për t’u ndarë me të tjerët",
+    "tableText": "Bukë e thyer me dorë, pak kripë dhe vaj i gjelbër si ari. Mënyra më e thjeshtë për ta shijuar, dhe ende e preferuara jonë.",
+    "tableImageAlt": "Bukë e zhytur në vaj ulliri ekstra të virgjër Kallmi, e ndarë në tryezë"
   },
   "CampingPage": {
     "heroBadge": "I Lirë & i Egër",

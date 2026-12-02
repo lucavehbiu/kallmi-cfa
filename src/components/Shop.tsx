@@ -169,6 +169,29 @@ export default function Shop() {
         </div>
       </Section>
 
+      {/* Made for the table — mood image, half width (source is 765 px wide) */}
+      <Section background="default" spacing="md">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center">
+          <FadeIn animation="slide-up" className="lg:col-span-5 order-2 lg:order-1 text-center lg:text-left">
+            <p className="label-eyebrow text-[var(--color-brand-olive)]">{t('tableOverline')}</p>
+            <h2 className="text-heading mt-4">{t('tableTitle')}</h2>
+            <div className="divider-accent mt-6 mx-auto lg:mx-0" />
+            <p className="text-body-lg mt-6 max-w-md mx-auto lg:mx-0">{t('tableText')}</p>
+          </FadeIn>
+          <FadeIn animation="fade" delay={0.1} className="lg:col-span-6 lg:col-start-7 order-1 lg:order-2">
+            <div className="relative aspect-[3/4] max-w-md mx-auto lg:max-w-none overflow-hidden rounded-[2px] bg-[#8B7355]">
+              <Image
+                src="/images/shop/kallmi-oil-shared-table.webp"
+                alt={t('tableImageAlt')}
+                fill
+                sizes="(max-width: 1024px) 448px, 40vw"
+                className="object-cover"
+              />
+            </div>
+          </FadeIn>
+        </div>
+      </Section>
+
       {/* The oil */}
       <Section background="secondary" spacing="lg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center">

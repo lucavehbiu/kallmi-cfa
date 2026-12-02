@@ -217,7 +217,11 @@
     "orderWhatsapp": "Schreiben Sie uns auf WhatsApp",
     "orderEmail": "E-Mail senden",
     "orderCall": "Oder rufen Sie an:",
-    "emailSubject": "Olivenöl-Bestellung"
+    "emailSubject": "Olivenöl-Bestellung",
+    "tableOverline": "Am Tisch",
+    "tableTitle": "Zum Teilen gemacht",
+    "tableText": "Von Hand gebrochenes Brot, eine Prise Salz, grün-goldenes Öl. Die einfachste Art, es zu probieren, und immer noch unsere liebste.",
+    "tableImageAlt": "Brot in Kallmi nativem Olivenöl extra getunkt, am Tisch geteilt"
   },
   "CampingPage": {
     "heroBadge": "Wild & Frei",

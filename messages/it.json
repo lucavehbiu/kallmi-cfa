@@ -217,7 +217,11 @@
     "orderWhatsapp": "Scrivici su WhatsApp",
     "orderEmail": "Inviaci un'email",
     "orderCall": "Oppure chiama",
-    "emailSubject": "Ordine olio d'oliva"
+    "emailSubject": "Ordine olio d'oliva",
+    "tableOverline": "A tavola",
+    "tableTitle": "Fatto per essere condiviso",
+    "tableText": "Pane spezzato a mano, un pizzico di sale, un velo di olio verde e oro. Il modo più semplice per assaggiarlo, e ancora il nostro preferito.",
+    "tableImageAlt": "Pane intinto nell'olio extravergine d'oliva Kallmi, condiviso a tavola"
   },
   "CampingPage": {
     "heroBadge": "Liberi & Selvaggi",
