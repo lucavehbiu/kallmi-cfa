@@ -10,6 +10,10 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import { useTranslations } from 'next-intl'
 import { buttonClasses } from '@/components/ui/buttonStyles'
 
+// Olive oil is ordered through WhatsApp / email for now (see Shop.tsx), so the
+// cart stays hidden. Flip to true when online checkout comes back.
+const SHOP_CART_ENABLED = false
+
 export function Header() {
   const t = useTranslations('Navigation')
   const tCart = useTranslations('Cart')
@@ -126,6 +130,7 @@ export function Header() {
             <LanguageSwitcher scrolled={scrolled} />
 
             {/* Enhanced Cart Icon */}
+            {SHOP_CART_ENABLED && (
             <div className="relative">
               <button
                 onClick={(e) => {
@@ -151,6 +156,7 @@ export function Header() {
                 <div className="absolute inset-0 bg-[#C4A862]/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
               </button>
             </div>
+            )}
           </div>
 
           {/* Mobile Menu Button & Cart */}
@@ -223,6 +229,7 @@ export function Header() {
             </ul>
 
             {/* Cart row */}
+            {SHOP_CART_ENABLED && (
             <button
               onClick={(e) => {
                 e.stopPropagation()
@@ -239,6 +246,7 @@ export function Header() {
                 </span>
               )}
             </button>
+            )}
           </nav>
         </div>
       </nav>

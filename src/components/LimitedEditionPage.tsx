@@ -7,14 +7,14 @@ import { buttonClasses } from '@/components/ui/buttonStyles'
 import { SparklesIcon } from '@heroicons/react/24/outline'
 
 const limitedEditionDetails = {
-  name: "Limited Edition 2024",
+  name: "Limited Edition 2026",
   price: 149.99,
-  description: "Experience our most exclusive offering - the first cold press of the 2024 harvest. Each bottle is individually numbered and features hand-blown glass with 24k gold leaf details. Limited to only 500 bottles worldwide.",
+  description: "Experience our most exclusive offering - the first cold press of the 2026 harvest. Each bottle is individually numbered and features hand-blown glass with 24k gold leaf details. Limited to only 500 bottles worldwide.",
   specs: [
     "500ml hand-blown glass bottle",
     "24k gold leaf details",
     "Individually numbered",
-    "First cold press of 2024",
+    "First cold press of 2026",
     "Limited to 500 bottles"
   ]
 }
@@ -29,7 +29,7 @@ export default function LimitedEditionPage() {
         <div className="absolute inset-0 bg-black/30 z-10" />
         <Image
           src="https://storage.googleapis.com/kallmi/images/limited-edition-hero.webp"
-          alt="Limited Edition 2024"
+          alt="Limited Edition 2026"
           className="object-cover object-center"
           fill
           priority
@@ -37,7 +37,7 @@ export default function LimitedEditionPage() {
           quality={100}
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center z-20 text-white text-center px-4">
-          <h1 className="text-6xl sm:text-7xl font-light mb-6">Limited Edition 2024</h1>
+          <h1 className="text-6xl sm:text-7xl font-light mb-6">Limited Edition 2026</h1>
           <p className="text-xl sm:text-2xl max-w-2xl mx-auto font-light tracking-wide">
             A masterpiece of nature and craftsmanship
           </p>
