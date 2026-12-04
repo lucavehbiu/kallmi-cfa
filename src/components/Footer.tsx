@@ -127,9 +127,9 @@ export function Footer() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://badge.tourist.com/badge/14511.svg?variant=featured&theme=dark&msg=discount&lang=en&v=2"
+                src="https://badge.tourist.com/badge/14511.svg?variant=featured&theme=dark&lang=en&v=2"
                 height={60}
-                alt="Tourist Friendly – up to 10% off with Tourist Card"
+                alt="Tourist Friendly – Tourist Card partner"
                 loading="lazy"
                 style={{ border: 0, height: 60, width: 'auto', maxWidth: 'none' }}
               />

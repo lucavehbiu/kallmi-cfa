@@ -1004,10 +1004,10 @@ export default function Restaurant() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://badge.tourist.com/badge/14511.svg?variant=award&theme=light&msg=discount&lang=en&v=2"
+                  src="https://badge.tourist.com/badge/14511.svg?variant=award&theme=light&lang=en&v=2"
                   width={132}
                   height={156}
-                  alt="Tourist Friendly – up to 10% off with Tourist Card"
+                  alt="Tourist Friendly – Tourist Card partner"
                   loading="lazy"
                   style={{ border: 0, width: 132, maxWidth: '100%', height: 'auto' }}
                 />
