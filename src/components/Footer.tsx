@@ -117,6 +117,23 @@ export function Footer() {
             >
               info@kallmibukur.al
             </a>
+
+            {/* Tourist Card partner badge, dark variant for the dark footer */}
+            <a
+              href="https://tourist.com/p/14511?s=website"
+              target="_blank"
+              rel="noopener"
+              className="mt-3 opacity-90 transition-opacity duration-300 hover:opacity-100"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://badge.tourist.com/badge/14511.svg?variant=featured&theme=dark&msg=discount&lang=en&v=2"
+                height={60}
+                alt="Tourist Friendly – up to 10% off with Tourist Card"
+                loading="lazy"
+                style={{ border: 0, height: 60, width: 'auto', maxWidth: 'none' }}
+              />
+            </a>
           </div>
         </div>
 
