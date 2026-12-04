@@ -992,6 +992,32 @@ export default function Restaurant() {
               </Card>
             </div>
           </FadeIn>
+
+          <FadeIn animation="slide-up" delay={0.3}>
+            <div className="flex flex-col items-center group">
+              {/* Tourist Card partner badge (external SVG, so a plain img) */}
+              <a
+                href="https://tourist.com/p/14511?s=website"
+                target="_blank"
+                rel="noopener"
+                className="block transition-transform duration-300 group-hover:-translate-y-1"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://badge.tourist.com/badge/14511.svg?variant=award&theme=light&lang=en&v=2"
+                  width={132}
+                  height={156}
+                  alt="Tourist Friendly – Tourist Card partner"
+                  loading="lazy"
+                  style={{ border: 0, width: 132, maxWidth: '100%', height: 'auto' }}
+                />
+              </a>
+              <Card variant="subtle" padding="sm" className="mt-4 text-center">
+                <p className="text-brand-olive font-medium">{t('awardsTourist')}</p>
+                <p className="text-caption">{t('awardsTouristLabel')}</p>
+              </Card>
+            </div>
+          </FadeIn>
         </div>
 
         <FadeIn animation="fade" delay={0.4}>
